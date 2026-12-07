@@ -82,6 +82,41 @@ export function ArchitectureView() {
           </div>
         </section>
       </div>
+
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="p-4 border-b border-slate-200">
+          <h2 className="text-base font-semibold text-slate-900">Hosting &amp; Server-Side Build Configuration</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Settings for deploying telegram-management-bot/ with server-side dependency installation (see DEPLOYMENT.md &amp; .env.example)
+          </p>
+        </div>
+        <div className="divide-y divide-slate-100 text-xs">
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Language / Runtime</span>
+            <span className="font-mono text-blue-700">Python 3.11+ (runtime.txt / .python-version) — NOT Node.js</span>
+          </div>
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Build Method</span>
+            <span className="font-mono text-slate-800">Hosted on Server (Remote Server-Side Build)</span>
+          </div>
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Root / Source Directory</span>
+            <span className="font-mono text-slate-800">telegram-management-bot</span>
+          </div>
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Server Build Command</span>
+            <span className="font-mono text-slate-800">python3 -m pip install --upgrade pip &amp;&amp; python3 -m pip install -r requirements.txt</span>
+          </div>
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Start Command (Worker)</span>
+            <span className="font-mono text-slate-800">python3 -m app.main (Procfile / Dockerfile)</span>
+          </div>
+          <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-slate-900">Required .env Bot &amp; Security Keys</span>
+            <span className="font-mono text-slate-800">BOT_USERNAME, BOT_TOKEN, ADMIN_ID, TELEGRAM_API_ID, TELEGRAM_API_HASH, DATABASE_*, ENCRYPTION_KEY</span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

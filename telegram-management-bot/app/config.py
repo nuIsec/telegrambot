@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Mapping
 from urllib.parse import urlparse
+
+
+BOT_USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,32}$")
 
 
 class ConfigurationError(ValueError):
@@ -51,6 +55,7 @@ class Settings:
     app_debug: bool = False
     app_version: str = "1.0.0"
 
+    bot_username: str = ""
     bot_token: str = ""
     admin_id: int = 0
 
@@ -87,9 +92,9 @@ class Settings:
     def __repr__(self) -> str:
         return (
             f"Settings(app_env={self.app_env!r}, app_debug={self.app_debug!r}, "
-            f"admin_id={self.admin_id!r}, database_host={self.database_host!r}, "
-            f"database_name={self.database_name!r}, max_file_size_mb={self.max_file_size_mb!r}, "
-            f"max_concurrent_jobs={self.max_concurrent_jobs!r})"
+            f"bot_username={self.bot_username!r}, admin_id={self.admin_id!r}, "
+            f"database_host={self.database_host!r}, database_name={self.database_name!r}, "
+            f"max_file_size_mb={self.max_file_size_mb!r}, max_concurrent_jobs={self.max_concurrent_jobs!r})"
         )
 
     @property
@@ -116,6 +121,12 @@ class Settings:
         app_env = source.get("APP_ENV", "production").strip().lower() or "production"
         app_debug = _parse_bool(source.get("APP_DEBUG"), default=False)
         app_version = source.get("APP_VERSION", "1.0.0").strip() or "1.0.0"
+
+        raw_bot_username = source.get("BOT_USERNAME", "").strip().lstrip("@")
+        if raw_bot_username and not BOT_USERNAME_RE.match(raw_bot_username):
+            raise ConfigurationError(
+                "BOT_USERNAME must be 3-32 alphanumeric or underscore characters (without '@')."
+            )
 
         bot_token = _require_str(source, "BOT_TOKEN")
         if ":" not in bot_token:
@@ -156,6 +167,7 @@ class Settings:
             app_env=app_env,
             app_debug=app_debug,
             app_version=app_version,
+            bot_username=raw_bot_username,
             bot_token=bot_token,
             admin_id=admin_id,
             telegram_api_id=telegram_api_id,

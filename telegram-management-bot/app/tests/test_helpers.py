@@ -130,6 +130,7 @@ def make_test_settings(admin_id: int = 999999) -> Settings:
     return Settings.from_env({
         "APP_ENV": "test",
         "APP_DEBUG": "false",
+        "BOT_USERNAME": "@test_mgmt_bot",
         "BOT_TOKEN": "123456:TEST_BOT_TOKEN_PLACEHOLDER_NOT_REAL",
         "ADMIN_ID": str(admin_id),
         "TELEGRAM_API_ID": "1234567",

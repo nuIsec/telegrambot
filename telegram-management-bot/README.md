@@ -19,22 +19,27 @@ A production-oriented, security-hardened, Telegram-bot-controlled platform for m
 - **Security**: `cryptography` (AES-256-GCM), `pydantic`, HMAC-SHA256 portal tokens, structured log redaction
 - **Testing**: `pytest` / `unittest`
 
-## Quick Start
+## Hosting & Quick Start
 
-1. Copy `.env.example` to `.env` and fill in `BOT_TOKEN`, `ADMIN_ID`, `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, MySQL credentials, `ENCRYPTION_KEY`, and `SESSION_AUTH_SECRET`.
+- **Language / Runtime**: **Python 3.11+** (do not select Node.js or PHP for the bot backend; see `runtime.txt`, `.python-version`, `Procfile`, and `Dockerfile`).
+- **Build Method**: **Server-side build** (`pip install -r requirements.txt` on the hosting server; start command: `python3 -m app.main`).
+
+1. Copy `.env.example` to `.env` (or add the variables in your hosting environment panel) and fill in `BOT_USERNAME`, `BOT_TOKEN`, `ADMIN_ID`, `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, MySQL credentials, `ENCRYPTION_KEY`, and `SESSION_AUTH_SECRET`.
 2. Generate an AES-256-GCM key:
    ```bash
    python3 -c "import os, base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
    ```
-3. Install dependencies:
+3. Install dependencies on the server:
    ```bash
-   pip install -r requirements.txt
+   python3 -m pip install --upgrade pip && python3 -m pip install -r requirements.txt
    ```
 4. Apply `app/database/migrations/001_initial_schema.sql` to MySQL/MariaDB.
 5. Start the bot:
    ```bash
    python3 -m app.main
    ```
+
+See `DEPLOYMENT.md` for full PaaS (Render/Railway/Dokploy/cPanel), VPS (`systemd`), and Docker hosting settings.
 
 ## Documentation Index
 

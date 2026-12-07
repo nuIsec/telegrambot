@@ -14,7 +14,9 @@ from app.utils.redaction import RedactingFilter, redact_text
 class TestSecurityControls(unittest.IsolatedAsyncioTestCase):
     def test_settings_validation_and_non_leaking_repr(self) -> None:
         settings = make_test_settings()
+        self.assertEqual(settings.bot_username, "test_mgmt_bot")
         text_repr = repr(settings)
+        self.assertIn("test_mgmt_bot", text_repr)
         self.assertNotIn(settings.bot_token, text_repr)
         self.assertNotIn(settings.database_password, text_repr)
         self.assertNotIn(settings.encryption_key, text_repr)
@@ -22,6 +24,9 @@ class TestSecurityControls(unittest.IsolatedAsyncioTestCase):
 
         with self.assertRaises(ConfigurationError):
             Settings.from_env({"BOT_TOKEN": "invalid", "ADMIN_ID": "1"})
+
+        with self.assertRaises(ConfigurationError):
+            Settings.from_env({"BOT_USERNAME": "bad username!", "BOT_TOKEN": "123:abc", "ADMIN_ID": "1"})
 
     def test_secret_redaction_filter(self) -> None:
         raw = (
