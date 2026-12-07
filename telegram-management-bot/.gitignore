@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+.env
+*.session
+*.session-journal
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+logs/
+*.log
+# Enforce no-upload-storage rule even in gitignore
+uploads/
+tmp_uploads/

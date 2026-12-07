@@ -1,0 +1,21 @@
+# Core Telegram Bot & MTProto Stack
+aiogram>=3.13.0,<4.0.0
+telethon>=1.37.0,<2.0.0
+
+# Database & Migrations
+SQLAlchemy>=2.0.35,<3.0.0
+aiomysql>=0.2.0,<1.0.0
+pymysql>=1.1.1,<2.0.0
+alembic>=1.13.3,<2.0.0
+
+# Configuration & Validation
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.5.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# Cryptography (AES-256-GCM)
+cryptography>=43.0.0,<45.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
+pytest-asyncio>=0.24.0,<1.0.0

@@ -1,0 +1,8 @@
+{
+  "name": "Telegram Management Bot Console",
+  "description": "Interactive Telegram Bot Simulator, Phase 1 Source Audit Explorer, and No-File-Storage Verification Console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

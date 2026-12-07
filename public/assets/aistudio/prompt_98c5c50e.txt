@@ -1,0 +1,1146 @@
+MASTER DEVELOPMENT PROMPT
+
+Advanced Telegram Account & Channel Management Bot
+
+Full Source Analysis, Architecture, Development, Security, and Testing
+
+You are a senior Python developer, Telegram MTProto specialist, backend architect, cybersecurity engineer, and software tester.
+
+I will provide you with two existing source-code archives:
+
+1. "bd71zone.py"
+2. "main.py"
+
+Your task is to thoroughly analyze both projects, understand their actual functionality, identify their strengths and weaknesses, and use the findings to build a completely new, professional, secure, and fully Telegram-controlled application.
+
+The new application must be operated entirely through a Telegram bot interface.
+
+The user must NOT need a terminal, command-line interface, SSH session, or direct server access to use the application.
+
+Do not simply combine the two existing projects. Analyze their implementations, understand their workflows, extract the useful functionality, redesign the architecture, and implement a cleaner, more reliable application.
+
+---
+
+PHASE 1 — COMPLETE SOURCE CODE ANALYSIS
+
+Before writing any new code, inspect both ZIP archives completely.
+
+Project A: bd71zone.zip
+
+Analyze:
+
+- Python architecture and dependencies.
+- Telegram client implementation.
+- Account authentication and session management.
+- Group and channel discovery.
+- Member extraction mechanisms.
+- User ID and access hash handling.
+- CSV and TXT processing.
+- Duplicate detection.
+- Completed-user tracking.
+- Invitation-related functionality.
+- Error handling.
+- Rate-limit handling.
+- Configuration and storage mechanisms.
+
+Pay particular attention to the following existing functions and areas when present:
+
+- "read_done_users()"
+- "save_done_user()"
+- "can_invite_member()"
+- "join_target_groups()"
+- "get_chat_members"
+- "member.user.id"
+- "access_hash"
+
+Project B: teleauto.zip
+
+Analyze:
+
+- Python and Telethon implementation.
+- Telegram account authentication.
+- Session management.
+- Participant iteration.
+- Group member extraction.
+- CSV generation and parsing.
+- User ID and access hash management.
+- Target channel selection.
+- Invitation-related functionality.
+- Error handling and operation tracking.
+
+Pay particular attention to:
+
+- "iter_participants"
+- "GetParticipantsRequest"
+- "ChannelParticipantsSearch"
+- "iter_messages"
+- "InviteToChannelRequest"
+- "teammember.csv"
+
+Analysis Requirements
+
+For each project, produce a detailed internal analysis covering:
+
+1. Existing features.
+2. How each feature works.
+3. Important functions and classes.
+4. Dependencies.
+5. Database and file-storage behavior.
+6. Authentication workflow.
+7. Telegram API interactions.
+8. Known bugs and weaknesses.
+9. Security vulnerabilities.
+10. Features worth redesigning or reusing.
+
+Do not assume that a feature works merely because its implementation exists.
+
+Distinguish between:
+
+- Implemented functionality.
+- Partially implemented functionality.
+- Unverified functionality.
+- Broken functionality.
+
+Do not invent missing functionality or claim that either project has been successfully tested without actually testing it.
+
+---
+
+PHASE 2 — NEW PROJECT TECHNOLOGY STACK
+
+Build the new application primarily with Python.
+
+Use a modular, maintainable architecture.
+
+Recommended technologies:
+
+- Python 3.11 or newer.
+- aiogram 3.x for Telegram Bot API interactions.
+- Telethon for authorized MTProto account operations when required.
+- SQLAlchemy for database access.
+- MySQL or MariaDB for persistent application metadata.
+- Pydantic for configuration and data validation.
+- Cryptography for sensitive-data encryption.
+- Pytest for automated testing.
+- Asyncio for asynchronous operations.
+- Structured logging with sensitive-data redaction.
+
+Use compatible, stable dependency versions.
+
+Do not mix PHP and Python unnecessarily.
+
+The application must be compatible with Linux hosting environments and common VPS or shared hosting environments that support persistent Python processes.
+
+If a particular hosting environment does not support background workers or persistent processes, document the limitation clearly.
+
+---
+
+PHASE 3 — TELEGRAM BOT INTERFACE
+
+The Telegram bot must be the primary interface for all application functionality.
+
+Users should be able to perform their operations through interactive Telegram messages, inline keyboards, and callback buttons.
+
+The interface must look professional, organized, modern, and easy to understand.
+
+Main Menu
+
+Create a professional main menu containing:
+
+- Account Management
+- Extract IDs
+- Process Files
+- Channel Management
+- Invitation Management
+- Jobs & Tasks
+- Statistics
+- Settings
+- Help & Documentation
+- Admin Panel (authorized administrators only)
+
+Use consistent icons and concise labels.
+
+Required Commands
+
+Implement the following commands:
+
+"/start"
+"/help"
+"/account"
+"/extract"
+"/files"
+"/channels"
+"/jobs"
+"/settings"
+"/admin"
+"/cancel"
+"/status"
+
+Each command must have a real handler and a clearly defined behavior.
+
+Do not create commands that only display decorative messages.
+
+Navigation
+
+Every relevant menu must support:
+
+- Back
+- Main Menu
+- Cancel
+- Refresh
+- Next Page
+- Previous Page
+- Confirm
+- Close
+
+Use consistent navigation behavior throughout the application.
+
+---
+
+PHASE 4 — PREMIUM BUTTON DESIGN
+
+Create a polished and consistent Telegram button interface.
+
+Important technical limitation:
+
+Telegram's native inline keyboard buttons do not support arbitrary CSS styling, opacity, transparency, custom backgrounds, or glassmorphism.
+
+Do not pretend that native Telegram buttons can be made genuinely transparent.
+
+Instead:
+
+1. Use professional native inline keyboard buttons.
+2. Use short, clean labels.
+3. Use consistent emojis.
+4. Design attractive menu messages.
+5. Optionally use transparent PNG artwork or glass-inspired visual assets as message illustrations.
+6. Keep every actual action connected to a real callback handler.
+
+Create separate keyboard modules for:
+
+- Main menu.
+- Account management.
+- ID extraction.
+- File processing.
+- Channel management.
+- Invitation workflow.
+- Job management.
+- User settings.
+- Admin dashboard.
+- Confirmation dialogs.
+- Pagination.
+
+Button Functionality Requirements
+
+Every button must:
+
+- Have a unique callback identifier.
+- Be registered in a central button registry.
+- Have a corresponding callback handler.
+- Validate the requesting user's identity.
+- Validate authorization and ownership.
+- Execute its documented action.
+- Answer the callback query.
+- Update or edit the relevant message when appropriate.
+- Handle errors gracefully.
+
+Prevent:
+
+- Duplicate callback execution.
+- Unauthorized callbacks.
+- Expired interaction sessions.
+- Repeated job submissions.
+- Invalid navigation.
+- Stale confirmation buttons.
+
+Never leave decorative or nonfunctional buttons in the interface.
+
+---
+
+PHASE 5 — STRICT NO-FILE-STORAGE POLICY
+
+ABSOLUTELY NO PERSISTENT UPLOADED FILE STORAGE
+
+This is one of the most important requirements of the entire application.
+
+The server must never save, upload, copy, or permanently store user-submitted files.
+
+The application must process incoming CSV and TXT files entirely in memory.
+
+Allowed Workflow
+
+1. A user sends a CSV or TXT document to the Telegram bot.
+2. The bot receives the document through Telegram.
+3. The application reads the document contents directly into memory.
+4. The application parses the contents.
+5. It extracts the required Telegram IDs.
+6. It validates and removes duplicate IDs.
+7. It processes eligible IDs according to the authorized workflow.
+8. It displays a processing summary.
+9. It releases the file contents and temporary processing data from memory.
+
+Strictly Prohibited
+
+Never:
+
+- Create an "uploads/" directory.
+- Save incoming documents to disk.
+- Save incoming documents temporarily.
+- Copy documents to another server directory.
+- Upload documents to cloud storage.
+- Store original documents in MySQL or another database.
+- Create persistent copies or backups of uploaded documents.
+- Write uploaded file contents into application logs.
+- Store extracted ID lists permanently without explicit authorization.
+- Use a file-storage service for uploaded documents.
+
+Do not use disk-based temporary files.
+
+Use in-memory byte streams and parsing mechanisms.
+
+For example, use:
+
+- "io.BytesIO"
+- In-memory CSV readers.
+- In-memory text decoding.
+- Bounded-memory processing.
+
+File Validation
+
+Support:
+
+- CSV files.
+- TXT files.
+
+Validate:
+
+- File extension.
+- File size.
+- File encoding.
+- Content format.
+- Number of records.
+- Invalid or malformed IDs.
+
+Never trust the filename or MIME type alone.
+
+ID Processing
+
+Extract only the required Telegram IDs.
+
+Handle:
+
+- Empty lines.
+- Duplicate IDs.
+- Invalid IDs.
+- Unexpected columns.
+- Missing values.
+- Encoding problems.
+- Malformed CSV rows.
+
+Do not assume that every extracted ID represents an accessible or eligible Telegram user.
+
+Memory Cleanup
+
+After processing, cancellation, or failure:
+
+- Release references to uploaded file contents.
+- Clear temporary ID collections.
+- Remove job-specific in-memory data.
+- Ensure no file content is written to logs.
+- Do not retain uploaded file contents in persistent storage.
+
+Document the limitations of memory cleanup in Python and avoid claiming that garbage collection guarantees secure physical erasure of memory.
+
+Important Operational Rule
+
+If the server restarts, unfinished in-memory file-processing jobs may be lost.
+
+This is acceptable and must be documented.
+
+Persistent application metadata may be stored in the database, but original uploaded files and their extracted ID lists must not be persisted.
+
+---
+
+PHASE 6 — TELEGRAM ACCOUNT MANAGEMENT
+
+Implement a secure account-management interface.
+
+Users should be able to:
+
+- View their linked account status.
+- Start an account-linking workflow.
+- View basic account information.
+- Check connection status.
+- Disconnect their account.
+- Reconnect when necessary.
+- View authentication errors.
+- Manage authorized account settings.
+
+Authentication Security
+
+Do not request Telegram login codes or two-factor authentication passwords inside ordinary bot messages.
+
+Do not log authentication codes, passwords, session strings, API hashes, or other credentials.
+
+Use a secure authentication workflow appropriate for MTProto.
+
+If an external authentication page is required:
+
+- Use HTTPS.
+- Use short-lived authentication tokens.
+- Validate state and ownership.
+- Prevent CSRF.
+- Never expose authentication secrets in URLs or logs.
+- Explain clearly how the authentication session is created.
+
+Encrypt persistent Telegram session material using authenticated encryption such as AES-256-GCM.
+
+Keep encryption keys outside source code and database records.
+
+Do not confuse Telegram Bot API authentication with MTProto user-account authentication.
+
+---
+
+PHASE 7 — ID EXTRACTION SYSTEM
+
+Implement an organized extraction interface.
+
+Users may provide an eligible Telegram group or channel that they are authorized to access.
+
+The application should support:
+
+- Public group information.
+- Authorized group participant retrieval.
+- Available participant information.
+- User ID extraction.
+- Duplicate filtering.
+- ID validation.
+- Extraction progress.
+- Extraction statistics.
+
+Important Restrictions
+
+Respect Telegram privacy restrictions and API permissions.
+
+Do not bypass hidden participant lists, access controls, privacy settings, or platform limitations.
+
+Do not claim that all members of a group or channel can always be extracted.
+
+Only process information that the connected account is legitimately authorized to access.
+
+The system must report partial results accurately.
+
+Extraction Results
+
+Display:
+
+- Total records encountered.
+- Valid IDs.
+- Duplicate IDs.
+- Invalid records.
+- Unavailable records.
+- Processing errors.
+
+Keep extracted IDs in memory only.
+
+Do not save extracted ID lists as persistent files or database records.
+
+---
+
+PHASE 8 — CHANNEL MANAGEMENT
+
+Create a channel-management interface.
+
+Users should be able to:
+
+- View eligible channels.
+- Select a destination channel.
+- Verify administrator permissions.
+- Check available invitation permissions.
+- View channel information.
+- Change the selected destination.
+- Remove a selected destination.
+
+Before any channel operation, verify that the connected account has the required permissions.
+
+Never assume that an account can invite users merely because it can access a channel.
+
+---
+
+PHASE 9 — CONSENT-BASED INVITATION WORKFLOW
+
+Implement a safe invitation-management system.
+
+The system may process user-provided IDs, but it must not perform unsolicited bulk additions.
+
+Mandatory Requirements
+
+- Only process invitations where the recipients have explicitly opted in or otherwise provided appropriate authorization.
+- Respect Telegram's privacy restrictions.
+- Respect invitation permissions.
+- Respect FloodWait and rate limits.
+- Never rotate accounts to bypass Telegram restrictions.
+- Never bypass API protections.
+- Never repeatedly retry operations that Telegram has rejected.
+- Do not automatically invite arbitrary extracted group members.
+- Do not treat an ID list as proof of consent.
+
+When direct invitations are unavailable or inappropriate, provide Telegram-supported invitation links or another consent-based joining method.
+
+The recipient must choose whether to join.
+
+Invitation Statuses
+
+Track operation results using clear statuses:
+
+- Pending.
+- Processing.
+- Invitation Sent.
+- Joined (only when verified).
+- Already a Member.
+- Not Eligible.
+- Privacy Restricted.
+- Permission Denied.
+- FloodWait.
+- Failed.
+- Cancelled.
+
+Do not report an invitation as a successful channel membership unless Telegram confirms membership.
+
+Confirmation Workflow
+
+Before starting an operation:
+
+1. Display the destination channel.
+2. Display the number of eligible recipients.
+3. Explain the operation.
+4. Request explicit confirmation.
+5. Allow cancellation.
+6. Start only after confirmation.
+
+---
+
+PHASE 10 — JOB MANAGEMENT
+
+Create a reliable asynchronous job-management system.
+
+Users should be able to:
+
+- View active jobs.
+- View completed jobs.
+- View failed jobs.
+- View job progress.
+- Cancel eligible jobs.
+- View job summaries.
+- Receive completion notifications.
+
+Job States
+
+- Created.
+- Waiting.
+- Running.
+- Completed.
+- Partially Completed.
+- Failed.
+- Cancelled.
+
+Prevent duplicate jobs.
+
+Use proper concurrency controls.
+
+Use bounded queues and configurable resource limits.
+
+Do not allow one user to consume unlimited CPU, RAM, or Telegram API requests.
+
+Do not persist uploaded documents or extracted ID lists as job payloads.
+
+Only persist minimal job metadata and aggregate results.
+
+---
+
+PHASE 11 — USER MANAGEMENT
+
+Implement a multi-user system.
+
+Each user must have an isolated workspace.
+
+Users must only access:
+
+- Their own linked accounts.
+- Their own settings.
+- Their own job metadata.
+- Their own processing summaries.
+- Their own authorized channels.
+
+Implement:
+
+- Telegram user ID identification.
+- User registration.
+- Account status.
+- Access permissions.
+- User preferences.
+- Usage limits.
+- Job ownership.
+- Account disconnection.
+
+Prevent cross-user access and insecure direct object references.
+
+---
+
+PHASE 12 — ADMIN DASHBOARD
+
+Create a complete admin dashboard inside the Telegram bot.
+
+The administrator must be identified through:
+
+"ADMIN_ID"
+
+Store this value in the environment configuration.
+
+Never hardcode the administrator ID in application source code.
+
+Admin Access
+
+Only the configured administrator may access administrative functions.
+
+Every admin callback must independently verify the sender's Telegram user ID.
+
+Hiding the Admin button is not an authorization mechanism.
+
+Admin Features
+
+The admin panel should include:
+
+1. Dashboard overview.
+2. Total registered users.
+3. Active users.
+4. Blocked users.
+5. Active jobs.
+6. Completed jobs.
+7. Failed jobs.
+8. System status.
+9. Database connection status.
+10. Telegram connection status.
+11. Error statistics.
+12. User management.
+13. User blocking and unblocking.
+14. Usage limits.
+15. Job monitoring.
+16. Application settings.
+17. Maintenance mode.
+18. Audit logs.
+19. Health checks.
+20. Version information.
+
+Admin Commands
+
+Implement appropriate administrative commands such as:
+
+- "/admin"
+- "/users"
+- "/stats"
+- "/ban"
+- "/unban"
+- "/broadcast"
+- "/maintenance"
+- "/health"
+
+Broadcast functionality must comply with Telegram messaging rules and must not be used for unsolicited spam.
+
+---
+
+PHASE 13 — DATABASE DESIGN
+
+Use MySQL or MariaDB for persistent application metadata.
+
+Create a clean database schema with appropriate indexes and foreign keys.
+
+Suggested tables:
+
+- "users"
+- "telegram_accounts"
+- "user_settings"
+- "channels"
+- "jobs"
+- "job_results_summary"
+- "admin_settings"
+- "audit_logs"
+
+Additional tables may be created when genuinely required.
+
+Database Rules
+
+- Never store uploaded files.
+- Never store original file contents.
+- Never persist extracted ID lists.
+- Never store login codes or 2FA passwords.
+- Encrypt sensitive persistent session information.
+- Avoid unnecessary personal information.
+- Use parameterized queries.
+- Implement database migrations.
+- Enforce user ownership at the database and application levels.
+
+---
+
+PHASE 14 — SECURITY REQUIREMENTS
+
+Treat security as a core development requirement.
+
+Implement:
+
+- Environment-based secrets.
+- Strict input validation.
+- SQL injection protection.
+- Authorization checks.
+- User ownership verification.
+- Secure session encryption.
+- Callback authorization.
+- Rate limiting.
+- Abuse prevention.
+- Secure error handling.
+- Sensitive-data redaction.
+- Dependency security checks.
+- Audit logging.
+- Safe database transactions.
+- Protection against resource exhaustion.
+
+Never expose:
+
+- Bot tokens.
+- Telegram API credentials.
+- Database passwords.
+- Encryption keys.
+- Authentication codes.
+- Two-factor passwords.
+- Session strings.
+
+Create a ".env.example" file containing placeholders only.
+
+Never include real credentials in source code, README files, logs, or test fixtures.
+
+---
+
+PHASE 15 — ERROR HANDLING AND RELIABILITY
+
+Create centralized error handling.
+
+Handle:
+
+- Telegram API errors.
+- FloodWait.
+- Network timeouts.
+- Disconnected accounts.
+- Expired sessions.
+- Invalid input.
+- Invalid files.
+- Database connection failures.
+- Permission errors.
+- Cancelled jobs.
+- Unexpected exceptions.
+
+Show users simple, understandable error messages.
+
+Keep technical details in protected logs, with secrets and uploaded content redacted.
+
+Implement graceful shutdown and resource cleanup.
+
+---
+
+PHASE 16 — PROFESSIONAL PROJECT STRUCTURE
+
+Create a clean modular structure.
+
+Suggested structure:
+
+telegram-management-bot/
+│
+├── app/
+│   ├── main.py
+│   ├── bot.py
+│   ├── config.py
+│   │
+│   ├── handlers/
+│   │   ├── start.py
+│   │   ├── help.py
+│   │   ├── account.py
+│   │   ├── extraction.py
+│   │   ├── file_processing.py
+│   │   ├── channels.py
+│   │   ├── invitations.py
+│   │   ├── jobs.py
+│   │   ├── settings.py
+│   │   └── admin.py
+│   │
+│   ├── keyboards/
+│   │   ├── main.py
+│   │   ├── account.py
+│   │   ├── extraction.py
+│   │   ├── channels.py
+│   │   ├── invitations.py
+│   │   ├── jobs.py
+│   │   └── admin.py
+│   │
+│   ├── services/
+│   │   ├── telegram_client.py
+│   │   ├── account_service.py
+│   │   ├── extraction_service.py
+│   │   ├── file_service.py
+│   │   ├── invitation_service.py
+│   │   ├── channel_service.py
+│   │   ├── job_service.py
+│   │   └── user_service.py
+│   │
+│   ├── database/
+│   │   ├── models.py
+│   │   ├── session.py
+│   │   └── migrations/
+│   │
+│   ├── middlewares/
+│   │   ├── authorization.py
+│   │   ├── throttling.py
+│   │   └── logging.py
+│   │
+│   ├── security/
+│   │   ├── encryption.py
+│   │   ├── validation.py
+│   │   └── permissions.py
+│   │
+│   ├── utils/
+│   │   ├── formatting.py
+│   │   ├── callbacks.py
+│   │   └── cleanup.py
+│   │
+│   └── tests/
+│       ├── test_handlers.py
+│       ├── test_keyboards.py
+│       ├── test_file_processing.py
+│       ├── test_security.py
+│       ├── test_permissions.py
+│       ├── test_jobs.py
+│       └── test_no_file_storage.py
+│
+├── .env.example
+├── requirements.txt
+├── README.md
+├── ARCHITECTURE.md
+├── SECURITY.md
+├── COMMANDS.md
+├── DEPLOYMENT.md
+├── BUTTONS_AUDIT.md
+├── NO_FILE_STORAGE_AUDIT.md
+└── .gitignore
+
+You may improve this structure when necessary, but keep responsibilities separated.
+
+Do not create unnecessary files or empty modules.
+
+---
+
+PHASE 17 — TESTING AND QUALITY ASSURANCE
+
+Create automated tests for all major components.
+
+Telegram Bot Tests
+
+Test:
+
+- "/start"
+- "/help"
+- "/account"
+- "/extract"
+- "/files"
+- "/channels"
+- "/jobs"
+- "/settings"
+- "/admin"
+- "/cancel"
+
+Button Tests
+
+Test every button in every keyboard.
+
+Verify:
+
+- Callback identifiers.
+- Handler registration.
+- Authorization.
+- Expected action.
+- Error handling.
+- Navigation.
+- Confirmation.
+- Cancellation.
+
+Create "BUTTONS_AUDIT.md" with this table:
+
+Button| Callback| Handler| Expected Action| Test Result
+
+No button may be marked as passed unless it has actually been tested.
+
+File Processing Tests
+
+Verify:
+
+- CSV parsing.
+- TXT parsing.
+- ID extraction.
+- Duplicate detection.
+- Invalid ID handling.
+- Encoding validation.
+- File-size limits.
+- Cancellation.
+- Memory cleanup.
+- No disk writes.
+- No database persistence of file contents.
+- No file-content leakage into logs.
+
+Create "NO_FILE_STORAGE_AUDIT.md".
+
+Security Tests
+
+Test:
+
+- Unauthorized admin access.
+- Cross-user data access.
+- Invalid callbacks.
+- Malformed files.
+- Excessive requests.
+- Authentication failures.
+- Secret redaction.
+- Job ownership.
+- Database authorization.
+
+Integration Tests
+
+Use mocked Telegram API responses when live Telegram credentials are unavailable.
+
+Clearly distinguish:
+
+- Unit tests.
+- Mocked integration tests.
+- Live integration tests.
+
+Never claim a live Telegram operation has been tested when only mocked tests were executed.
+
+---
+
+PHASE 18 — DOCUMENTATION
+
+Create complete documentation.
+
+README.md
+
+Include:
+
+- Project overview.
+- Features.
+- Technology stack.
+- Installation.
+- Configuration.
+- Startup instructions.
+- Bot commands.
+- Security notes.
+- Limitations.
+
+ARCHITECTURE.md
+
+Explain:
+
+- Application architecture.
+- Module responsibilities.
+- Telegram Bot API integration.
+- MTProto integration.
+- Database design.
+- In-memory file-processing workflow.
+- Job lifecycle.
+- Authorization model.
+
+SECURITY.md
+
+Explain:
+
+- Authentication security.
+- Session encryption.
+- Authorization.
+- Secret management.
+- File-processing security.
+- Rate limiting.
+- Privacy considerations.
+
+COMMANDS.md
+
+Document every user and admin command.
+
+DEPLOYMENT.md
+
+Explain:
+
+- Python environment setup.
+- Dependency installation.
+- Environment configuration.
+- Database setup.
+- Database migrations.
+- Bot startup.
+- Process management.
+- Logging.
+- Updates.
+- Troubleshooting.
+
+BUTTONS_AUDIT.md
+
+Document every button, callback, handler, expected action, and actual test result.
+
+NO_FILE_STORAGE_AUDIT.md
+
+Document how the application guarantees that uploaded files are never persistently stored.
+
+---
+
+PHASE 19 — ENVIRONMENT CONFIGURATION
+
+Create a complete ".env.example".
+
+Include configuration placeholders for:
+
+APP_ENV=production
+APP_DEBUG=false
+
+BOT_TOKEN=
+
+ADMIN_ID=
+
+TELEGRAM_API_ID=
+TELEGRAM_API_HASH=
+
+DATABASE_HOST=localhost
+DATABASE_PORT=3306
+DATABASE_NAME=
+DATABASE_USER=
+DATABASE_PASSWORD=
+
+ENCRYPTION_KEY=
+
+MAX_FILE_SIZE_MB=10
+MAX_RECORDS_PER_FILE=50000
+
+MAX_CONCURRENT_JOBS=3
+
+LOG_LEVEL=INFO
+
+SESSION_AUTH_BASE_URL=
+SESSION_AUTH_SECRET=
+
+Add any additional required settings.
+
+Validate all required environment variables at startup.
+
+Never place actual credentials in ".env.example".
+
+Document how to generate a secure encryption key.
+
+Do not expose configuration values in error messages.
+
+---
+
+PHASE 20 — DEVELOPMENT WORKFLOW
+
+Follow this exact development sequence.
+
+Step 1: Inspect
+
+Extract and inspect both provided archives.
+
+Understand their real implementation.
+
+Step 2: Analyze
+
+Produce a feature comparison and technical analysis of both projects.
+
+Step 3: Design
+
+Create the architecture, database schema, security model, and bot interaction flow.
+
+Step 4: File Map
+
+Produce the complete project file map before implementation.
+
+Explain the responsibility of every major module.
+
+Step 5: Implement
+
+Build the complete application module by module.
+
+Do not leave critical functions as placeholders.
+
+Do not create fake handlers or buttons.
+
+Step 6: Test
+
+Run available automated tests.
+
+Fix actual errors.
+
+Verify every registered button and callback.
+
+Verify that uploaded files are never written to disk or persistent storage.
+
+Step 7: Audit
+
+Produce:
+
+- "BUTTONS_AUDIT.md"
+- "NO_FILE_STORAGE_AUDIT.md"
+- "SECURITY.md"
+
+Step 8: Documentation
+
+Complete all required documentation.
+
+Step 9: Deployment
+
+Provide exact installation and startup instructions.
+
+Step 10: Final Report
+
+Provide a detailed final report containing:
+
+1. Source analysis results.
+2. Implemented features.
+3. Project architecture.
+4. Database structure.
+5. Telegram commands.
+6. Button functionality.
+7. File-processing behavior.
+8. Security protections.
+9. Test results.
+10. Known limitations.
+11. Deployment instructions.
+
+---
+
+FINAL NON-NEGOTIABLE REQUIREMENTS
+
+The following requirements must never be violated:
+
+1. The entire application must be controlled through Telegram.
+2. No terminal interaction must be required for normal users.
+3. The application must be developed primarily in Python.
+4. Both provided ZIP archives must be analyzed before implementation.
+5. Every button must have a real working callback handler.
+6. The native Telegram button styling limitations must be respected.
+7. Uploaded CSV and TXT files must be processed entirely in memory.
+8. No uploaded file may be written to the server, even temporarily.
+9. No uploaded file may be stored in a database or cloud storage.
+10. Extracted ID lists must not be persistently stored.
+11. Each user must have isolated permissions and data.
+12. Admin access must be protected by "ADMIN_ID".
+13. Telegram authentication secrets must never be exposed in bot messages or logs.
+14. Telegram privacy restrictions and rate limits must be respected.
+15. Invitations must follow a consent-based workflow.
+16. No unsolicited bulk invitations or restriction bypasses.
+17. All critical features must have automated tests.
+18. Documentation must describe actual implementation behavior.
+19. Never claim a feature or test works without evidence.
+20. Do not deliver an incomplete project disguised as a finished application.
+
+The final result must be a complete, professional, modular, secure, documented, and tested Telegram management bot—not merely a prototype or a collection of example scripts.
+
+Start by analyzing both uploaded ZIP archives. Do not start implementation until the analysis and architecture are complete.
